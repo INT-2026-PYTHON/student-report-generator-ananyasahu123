@@ -63,7 +63,19 @@ RECORDS: list[dict] = [
 ```
 
 ### 2. `gradebook/stats.py`  *(YOU implement)*
-
+def average_per_student(records: list[dict]) -> dict[str, float]:
+    student_scores = {}
+    for record in records:
+        student_name = record["name"]
+        score = record["score"]
+        if student_name not in student_scores:
+            student_scores[student_name] = []
+        student_scores[student_name].append(score)
+    average_scores = {}
+    for student_name, scores in student_scores.items():
+        average = sum(scores) / len(scores)
+        average_scores[student_name] = round(average, 2)
+    return average_scores
 ```python
 def average_per_student(records: list[dict]) -> dict[str, float]:
     """Map each student name to their average score (rounded to 2 decimals)."""
@@ -79,7 +91,12 @@ def passing_students(records: list[dict], threshold: float = 60.0) -> list[str]:
 ```
 
 ### 3. `gradebook/reports.py`  *(YOU implement)*
-
+def subjects_offered(records: list[dict]) -> set[str]:
+    unique_subjects = set()
+    for record in records:
+        if "subject" in record:
+            unique_subjects.add(record["subject"])
+    return unique_subjects
 ```python
 def format_report(records: list[dict]) -> str:
     """
